@@ -9,8 +9,8 @@ import jakarta.persistence.Table
 import java.time.LocalDateTime
 
 @Entity
-@Table(name = "users")
-class User(
+@Table(name = "accounts")
+class Account(
     @Column(nullable = false, unique = true)
     val email: String,
 

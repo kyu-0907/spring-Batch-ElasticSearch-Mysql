@@ -33,7 +33,7 @@
 
 ```mermaid
 erDiagram
-    USERS {
+    ACCOUNTS {
         BIGINT id PK
         VARCHAR email UK "로그인 아이디, 인증 완료된 이메일만 저장"
         VARCHAR password "BCrypt 해시"
@@ -47,7 +47,7 @@ erDiagram
 ## `user-server`
 
 `auth-server`가 소유한 로그인 자격증명과는 분리된 사용자 프로필(닉네임, 연락처, 프로필 이미지 등)을
-관리하는 서버입니다. `authUserId` 컬럼 값으로 `auth-server`의 `User.id`를 참조하지만, DB가 분리되어
+관리하는 서버입니다. `authUserId` 컬럼 값으로 `auth-server`의 `Account.id`를 참조하지만, DB가 분리되어
 있으므로 FK 제약은 걸지 않습니다. 자세한 API는 [`backend/user-server/CLAUDE.md`](backend/user-server/CLAUDE.md)
 를 참고하세요.
 
@@ -57,7 +57,7 @@ erDiagram
 erDiagram
     USER_PROFILES {
         BIGINT id PK
-        BIGINT auth_user_id UK "auth-server User.id 참조 (FK 아님)"
+        BIGINT auth_user_id UK "auth-server Account.id 참조 (FK 아님)"
         VARCHAR nickname UK
         VARCHAR phone_number
         VARCHAR profile_image_url

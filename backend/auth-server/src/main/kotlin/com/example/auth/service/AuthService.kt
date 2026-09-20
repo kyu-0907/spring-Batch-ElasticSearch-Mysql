@@ -1,24 +1,24 @@
 package com.example.auth.service
 
-import com.example.auth.domain.User
+import com.example.auth.domain.Account
 import com.example.auth.dto.SignupRequest
 import com.example.auth.dto.SignupResponse
 import com.example.auth.exception.EmailAlreadyExistsException
 import com.example.auth.exception.EmailNotVerifiedException
-import com.example.auth.repository.UserRepository
+import com.example.auth.repository.AccountRepository
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
 @Service
 class AuthService(
-    private val userRepository: UserRepository,
+    private val accountRepository: AccountRepository,
     private val passwordEncoder: PasswordEncoder,
     private val emailVerificationService: EmailVerificationService
 ) {
 
     fun requestEmailVerification(email: String) {
-        if (userRepository.existsByEmail(email)) {
+        if (accountRepository.existsByEmail(email)) {
             throw EmailAlreadyExistsException(email)
         }
         emailVerificationService.sendVerificationCode(email)
@@ -33,12 +33,12 @@ class AuthService(
         if (!emailVerificationService.isVerified(request.email)) {
             throw EmailNotVerifiedException(request.email)
         }
-        if (userRepository.existsByEmail(request.email)) {
+        if (accountRepository.existsByEmail(request.email)) {
             throw EmailAlreadyExistsException(request.email)
         }
 
-        val user = userRepository.save(
-            User(
+        val account = accountRepository.save(
+            Account(
                 email = request.email,
                 password = passwordEncoder.encode(request.password)
             )
@@ -47,9 +47,9 @@ class AuthService(
         emailVerificationService.clearVerified(request.email)
 
         return SignupResponse(
-            id = user.id!!,
-            email = user.email,
-            createdAt = user.createdAt
+            id = account.id!!,
+            email = account.email,
+            createdAt = account.createdAt
         )
     }
 }
