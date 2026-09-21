@@ -16,20 +16,23 @@ class JwtTokenProvider {
     @Value("\${jwt.expiration}")
     val expirationTime: Long = 0
 
-    fun generateToken(username: String): String {
+    val expiresInSeconds: Long
+        get() = expirationTime / 1000
+
+    fun generateToken(accountId: Long): String {
         val key: SecretKey = Keys.hmacShaKeyFor(secretKey.toByteArray())
         val now = Date()
         val expiryDate = Date(now.time + expirationTime)
 
         return Jwts.builder()
-            .subject(username)
+            .subject(accountId.toString())
             .issuedAt(now)
             .expiration(expiryDate)
             .signWith(key)
             .compact()
     }
 
-    fun getUsernameFromToken(token: String): String {
+    fun getAccountIdFromToken(token: String): Long {
         val key: SecretKey = Keys.hmacShaKeyFor(secretKey.toByteArray())
         return Jwts.parser()
             .verifyWith(key)
@@ -37,6 +40,7 @@ class JwtTokenProvider {
             .parseSignedClaims(token)
             .payload
             .subject
+            .toLong()
     }
 
     fun validateToken(token: String): Boolean {

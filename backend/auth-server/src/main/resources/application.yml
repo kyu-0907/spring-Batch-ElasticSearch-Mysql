@@ -30,7 +30,7 @@ spring:
       port: 6379
 
 jwt:
-  secret: msa-practice-auth-server-jwt-secret-key-must-be-long-enough-for-hs256
+  secret: ${JWT_SECRET:msa-practice-auth-server-jwt-secret-key-must-be-long-enough-for-hs256}  # 운영에서는 JWT_SECRET 환경변수로 주입
   expiration: 3600000  # 1 hour
 
 mail:

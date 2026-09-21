@@ -4,6 +4,8 @@ import com.example.auth.dto.EmailSignupRequest
 import com.example.auth.dto.EmailSignupResponse
 import com.example.auth.dto.EmailVerifyRequest
 import com.example.auth.dto.EmailVerifyResponse
+import com.example.auth.dto.LoginRequest
+import com.example.auth.dto.LoginResponse
 import com.example.auth.dto.SignupRequest
 import com.example.auth.dto.SignupResponse
 import com.example.auth.service.AuthService
@@ -41,5 +43,10 @@ class AuthController(
     fun signup(@Valid @RequestBody request: SignupRequest): ResponseEntity<SignupResponse> {
         val response = authService.signup(request)
         return ResponseEntity.status(HttpStatus.CREATED).body(response)
+    }
+
+    @PostMapping("/login")
+    fun login(@Valid @RequestBody request: LoginRequest): ResponseEntity<LoginResponse> {
+        return ResponseEntity.ok(authService.login(request))
     }
 }

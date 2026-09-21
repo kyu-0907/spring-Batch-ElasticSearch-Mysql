@@ -30,6 +30,11 @@ class GlobalExceptionHandler {
     fun handleEmailNotVerified(e: EmailNotVerifiedException): ResponseEntity<ErrorResponse> =
         ResponseEntity.badRequest().body(ErrorResponse("EMAIL_NOT_VERIFIED", e.message.orEmpty()))
 
+    @ExceptionHandler(InvalidCredentialsException::class)
+    fun handleInvalidCredentials(e: InvalidCredentialsException): ResponseEntity<ErrorResponse> =
+        ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+            .body(ErrorResponse("INVALID_CREDENTIALS", e.message.orEmpty()))
+
     @ExceptionHandler(MailException::class)
     fun handleMailException(e: MailException): ResponseEntity<ErrorResponse> =
         ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
